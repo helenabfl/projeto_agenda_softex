@@ -39,13 +39,32 @@ do {
 }
 
 function cadastrarContato() {
-  let nome = prompt("Digite o nome:");
-  let telefone = prompt("Digite o telefone:");
-  let email = prompt("Digite o email:");
+  let nome, telefone, email;
 
-  contatos.push([nome, telefone, email]);
-  alert("Contato cadastrado com sucesso!")
+  do {
+    nome = prompt("Digite o nome:").trim();
+    if (!/^[A-Za-zÀ-ÿ\s]+$/.test(nome) || nome === "") {
+      alert("Digite apenas letras e espaços.");
+  } 
+  } while (!/^[A-Za-zÀ-ÿ\s]+$/.test(nome) || nome === "");
+
+  do {
+    telefone = prompt("Digite o telefone:").trim();
+    if (!/^\d+$/.test(telefone) || telefone === "") {
+      alert("Digite apenas números.");
+  }
+  } while (!/^\d+$/.test(telefone) || telefone === "");
+
+  do {
+    email = prompt("Digite o email:").trim();
+     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email === "") {
+      alert("Digite no formato nome@dominio.com");
+  } 
+  } while (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email === "");
+contatos.push([nome, telefone, email]);
+  alert("Contato cadastrado com sucesso!");
 }
+
 
 function listarContatos() {
   if(contatos.length === 0){
@@ -53,7 +72,7 @@ function listarContatos() {
     return;
   }
 
-  let lista = "*** Lista de Contatos***";
+  let lista = "*** Lista de Contatos***\n";
   for (let i = 0; i < contatos.length; i++){
     lista += `${i+1}. Nome: ${contatos[i][0]}, Telefone: ${contatos[i][1]}, Email: ${contatos[i][2]}\n`
   }
@@ -81,31 +100,68 @@ function atualizarContato() {
   let nomeBusca = prompt("digite o nome do contato que deseja atualizar");
   let encontrado = false;
 
-for (let i = 0; i < contatos.length; i++){
-  if (contatos[i][0].toLowerCase() === nomeBusca.toLowerCase()){
-    let novoNome = prompt("Novo nome:(deixe em branco se deseja manter o mesmo nome)", contatos[i][0]);
-    let novoTelefone = prompt("Novo telefone:(deixe em branco se deseja manter o mesmo número)", contatos[i][1]);
-    let novoEmail = prompt("Novo email:(deixe em branco se deseja manter o mesmo email", contatos[i][2]);
+for (let i = 0; i < contatos.length; i++) {
+  if (contatos[i][0].toLowerCase() === nomeBusca.toLowerCase()) {
+    let atualizado = false;
 
-    if (novoNome) contatos[i][0] = novoNome;
-    if (novoTelefone) contatos[i][1] = novoTelefone;
-    if (novoEmail) contatos[i][2] = novoEmail;
-
-    alert("Contato atualizado!");
-    encontrado = true;
+  let novoNome;
+  do {
+  novoNome = prompt("Novo nome:(deixe em branco se deseja manter o mesmo nome)", contatos[i][0]).trim();
+  if (!novoNome) break;
+  if (/^[A-Za-zÀ-ÿ\s]+$/.test(novoNome)) {
+    contatos [i][0] = novoNome;
+    atualizado = true;
     break;
+  } else {
+    alert("Digite apenas letras e espaços.")
   }
-}  
-if (!encontrado){
+  } while (true);
+
+  let novoTelefone;
+  do {
+  novoTelefone = prompt("Novo telefone:(deixe em branco se deseja manter o mesmo número)", contatos[i][1]).trim();  
+  if (!novoTelefone) break;
+  if (/^\d+$/.test(novoTelefone)) {
+    contatos[i][1] = novoTelefone;
+    atualizado = true;
+    break;
+  } else {
+    alert("Digite apenas números.");
+  }  
+  } while (true);
+
+  let novoEmail;
+  do {
+    novoEmail = prompt("Novo email:(deixe em branco se deseja manter o mesmo email)", contatos[i][2]).trim();
+  if (!novoEmail) break;
+  if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(novoEmail)) {
+    contatos [i][2] = novoEmail;
+    atualizado = true;
+    break;
+  } else {
+    alert("Digite no formato nome@dominio.com");
+  }  
+  } while (true);
+
+  if (atualizado) {
+    alert("Contato atualizado!");
+  }
+  
+  encontrado = true;
+  break;
+  }
+  }
+
+  if (!encontrado){
   alert("Contato não encontrado!")
-}
+  }
 }
 
 function removerContato(){
   let nomeBusca = prompt("Digite o nome do contato que deseja remover:");
   let encontrado = false;
 
-  for(i = 0; i < contatos.length; i++){
+  for(let i = 0; i < contatos.length; i++){
     if (contatos[i][0].toLowerCase() === nomeBusca.toLowerCase()) {
       contatos.splice(i, 1);
       alert("Contato removido!");
@@ -118,4 +174,4 @@ function removerContato(){
   }
 }
 
-menu();        
+menu();
